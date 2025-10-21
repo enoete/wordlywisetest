@@ -1,0 +1,1688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wordly Wise Lessons 1-5 Vocabulary Assessment</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .header h1 {
+            color: #5a4fcf;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+        
+        .header .subtitle {
+            color: #666;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+        
+        .header .date {
+            color: #e74c3c;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+        
+        .vocab-box {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .vocab-box h3 {
+            text-align: center;
+            color: #2d3436;
+            margin-bottom: 15px;
+        }
+        
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px;
+        }
+        
+        .vocab-word {
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+            color: #2d3436;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        .section-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .section-header h2 {
+            font-size: 2em;
+            margin-bottom: 5px;
+        }
+        
+        .section-header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+        
+        .question {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border-left: 5px solid #667eea;
+        }
+        
+        .question-text {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #2d3436;
+            margin-bottom: 15px;
+        }
+        
+        .question-word {
+            color: #e74c3c;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .option:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+        
+        .option input[type="radio"] {
+            margin-right: 15px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+        
+        .option label {
+            cursor: pointer;
+            flex: 1;
+            font-size: 1.05em;
+        }
+        
+        .option.correct {
+            background: #d4edda;
+            border-color: #28a745;
+        }
+        
+        .option.incorrect {
+            background: #f8d7da;
+            border-color: #dc3545;
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.3em;
+            border-radius: 10px;
+            cursor: pointer;
+            display: block;
+            margin: 30px auto;
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+            transition: transform 0.2s;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(102, 126, 234, 0.6);
+        }
+        
+        .retry-btn {
+            background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1em;
+            border-radius: 10px;
+            cursor: pointer;
+            display: none;
+            margin: 20px auto;
+            box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+        }
+        
+        .retry-btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .results {
+            display: none;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 30px 0;
+            font-size: 1.5em;
+        }
+        
+        .results.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 Wordly Wise Lessons 1-5 📚</h1>
+            <p class="subtitle">Vocabulary Assessment</p>
+            <p class="date">Assessment Date: Tuesday, 21st October, 2025</p>
+        </div>
+        
+        <div class="vocab-box">
+            <h3>Vocabulary Words (28 words)</h3>
+            <div class="vocab-grid">
+                <div class="vocab-word">budge</div>
+                <div class="vocab-word">jostle</div>
+                <div class="vocab-word">obstacle</div>
+                <div class="vocab-word">retire</div>
+                <div class="vocab-word">concept</div>
+                <div class="vocab-word">brittle</div>
+                <div class="vocab-word">cluster</div>
+                <div class="vocab-word">cultivate</div>
+                <div class="vocab-word">export</div>
+                <div class="vocab-word">consume</div>
+                <div class="vocab-word">duration</div>
+                <div class="vocab-word">evident</div>
+                <div class="vocab-word">obscure</div>
+                <div class="vocab-word">persevere</div>
+                <div class="vocab-word">prey</div>
+                <div class="vocab-word">deteriorate</div>
+                <div class="vocab-word">jubilation</div>
+                <div class="vocab-word">gale</div>
+                <div class="vocab-word">sever</div>
+                <div class="vocab-word">course</div>
+                <div class="vocab-word">conquer</div>
+                <div class="vocab-word">foolhardy</div>
+                <div class="vocab-word">lure</div>
+                <div class="vocab-word">summit</div>
+                <div class="vocab-word">thwart</div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="section-header">
+                <h2>Section 1: Definitions</h2>
+                <p>Choose the correct definition for each word</p>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">1. <span class="question-word">budge</span></div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q1" value="A" id="q1a">
+                        <label for="q1a">A. To move slightly or cause to move</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q1" value="B" id="q1b">
+                        <label for="q1b">B. To push forcefully</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q1" value="C" id="q1c">
+                        <label for="q1c">C. To stay in one place</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q1" value="D" id="q1d">
+                        <label for="q1d">D. To break into pieces</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">2. <span class="question-word">jostle</span></div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q2" value="A" id="q2a">
+                        <label for="q2a">A. To walk slowly</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q2" value="B" id="q2b">
+                        <label for="q2b">B. To push, bump, or shove roughly</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q2" value="C" id="q2c">
+                        <label for="q2c">C. To jump up and down</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q2" value="D" id="q2d">
+                        <label for="q2d">D. To dance gracefully</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">3. <span class="question-word">obstacle</span></div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q3" value="A" id="q3a">
+                        <label for="q3a">A. A helpful tool</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q3" value="B" id="q3b">
+                        <label for="q3b">B. Something that blocks the way or prevents progress</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q3" value="C" id="q3c">
+                        <label for="q3c">C. A type of vehicle</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q3" value="D" id="q3d">
+                        <label for="q3d">D. A celebration</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">4. <span class="question-word">retire</span></div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q4" value="A" id="q4a">
+                        <label for="q4a">A. To begin a new job</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q4" value="B" id="q4b">
+                        <label for="q4b">B. To withdraw from work or active life; to go to bed</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q4" value="C" id="q4c">
+                        <label for="q4c">C. To exercise vigorously</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q4" value="D" id="q4d">
+                        <label for="q4d">D. To travel to a new place</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">5. <span class="question-word">concept</span></div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q5" value="A" id="q5a">
+                        <label for="q5a">A. An idea or notion</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q5" value="B" id="q5b">
+                        <label for="q5b">B. A physical object</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q5" value="C" id="q5c">
+                        <label for="q5c">C. A type of concert</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q5" value="D" id="q5d">
+                        <label for="q5d">D. A measurement</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">6. <span class="question-word">brittle</span></div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q6" value="A" id="q6a">
+                        <label for="q6a">A. Very strong and flexible</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q6" value="B" id="q6b">
+                        <label for="q6b">B. Easily broken or snapped</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q6" value="C" id="q6c">
+                        <label for="q6c">C. Very heavy</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q6" value="D" id="q6d">
+                        <label for="q6d">D. Extremely soft</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">7. <span class="question-word">cluster</span></div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q7" value="A" id="q7a">
+                        <label for="q7a">A. To spread out widely</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q7" value="B" id="q7b">
+                        <label for="q7b">B. A group of similar things gathered together</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q7" value="C" id="q7c">
+                        <label for="q7c">C. A loud noise</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q7" value="D" id="q7d">
+                        <label for="q7d">D. A single item</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">8. <span class="question-word">cultivate</span></div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q8" value="A" id="q8a">
+                        <label for="q8a">A. To destroy or ruin</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q8" value="B" id="q8b">
+                        <label for="q8b">B. To prepare and use land for growing crops; to develop</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q8" value="C" id="q8c">
+                        <label for="q8c">C. To celebrate</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q8" value="D" id="q8d">
+                        <label for="q8d">D. To ignore</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">9. <span class="question-word">export</span></div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q9" value="A" id="q9a">
+                        <label for="q9a">A. To bring goods into a country</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q9" value="B" id="q9b">
+                        <label for="q9b">B. To send goods to another country for sale</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q9" value="C" id="q9c">
+                        <label for="q9c">C. To travel for pleasure</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q9" value="D" id="q9d">
+                        <label for="q9d">D. To exercise outdoors</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">10. <span class="question-word">consume</span></div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q10" value="A" id="q10a">
+                        <label for="q10a">A. To eat, drink, or use up</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q10" value="B" id="q10b">
+                        <label for="q10b">B. To create or build</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q10" value="C" id="q10c">
+                        <label for="q10c">C. To save or store</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q10" value="D" id="q10d">
+                        <label for="q10d">D. To share with others</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">11. <span class="question-word">duration</span></div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q11" value="A" id="q11a">
+                        <label for="q11a">A. The length of time something lasts</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q11" value="B" id="q11b">
+                        <label for="q11b">B. A type of measurement</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q11" value="C" id="q11c">
+                        <label for="q11c">C. A celebration</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q11" value="D" id="q11d">
+                        <label for="q11d">D. A location</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">12. <span class="question-word">evident</span></div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q12" value="A" id="q12a">
+                        <label for="q12a">A. Hidden or secret</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q12" value="B" id="q12b">
+                        <label for="q12b">B. Clear or obvious; easy to see or understand</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q12" value="C" id="q12c">
+                        <label for="q12c">C. Confusing</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q12" value="D" id="q12d">
+                        <label for="q12d">D. Unimportant</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">13. <span class="question-word">obscure</span></div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q13" value="A" id="q13a">
+                        <label for="q13a">A. Not clear; hidden or difficult to understand</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q13" value="B" id="q13b">
+                        <label for="q13b">B. Very bright and obvious</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q13" value="C" id="q13c">
+                        <label for="q13c">C. Simple and easy</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q13" value="D" id="q13d">
+                        <label for="q13d">D. Famous</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">14. <span class="question-word">persevere</span></div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q14" value="A" id="q14a">
+                        <label for="q14a">A. To give up quickly</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q14" value="B" id="q14b">
+                        <label for="q14b">B. To continue trying despite difficulties</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q14" value="C" id="q14c">
+                        <label for="q14c">C. To complain loudly</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q14" value="D" id="q14d">
+                        <label for="q14d">D. To celebrate success</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">15. <span class="question-word">prey</span></div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q15" value="A" id="q15a">
+                        <label for="q15a">A. An animal that hunts others</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q15" value="B" id="q15b">
+                        <label for="q15b">B. An animal hunted by another for food</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q15" value="C" id="q15c">
+                        <label for="q15c">C. A type of bird</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q15" value="D" id="q15d">
+                        <label for="q15d">D. A prayer</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">16. <span class="question-word">deteriorate</span></div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q16" value="A" id="q16a">
+                        <label for="q16a">A. To improve or get better</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q16" value="B" id="q16b">
+                        <label for="q16b">B. To become worse in quality or condition</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q16" value="C" id="q16c">
+                        <label for="q16c">C. To stay the same</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q16" value="D" id="q16d">
+                        <label for="q16d">D. To celebrate</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">17. <span class="question-word">jubilation</span></div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q17" value="A" id="q17a">
+                        <label for="q17a">A. Great joy and celebration</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q17" value="B" id="q17b">
+                        <label for="q17b">B. Sadness and disappointment</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q17" value="C" id="q17c">
+                        <label for="q17c">C. Anger and frustration</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q17" value="D" id="q17d">
+                        <label for="q17d">D. Confusion</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">18. <span class="question-word">gale</span></div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q18" value="A" id="q18a">
+                        <label for="q18a">A. A gentle breeze</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q18" value="B" id="q18b">
+                        <label for="q18b">B. A very strong wind</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q18" value="C" id="q18c">
+                        <label for="q18c">C. A type of bird</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q18" value="D" id="q18d">
+                        <label for="q18d">D. A celebration</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">19. <span class="question-word">sever</span></div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q19" value="A" id="q19a">
+                        <label for="q19a">A. To join together</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q19" value="B" id="q19b">
+                        <label for="q19b">B. To cut off or separate</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q19" value="C" id="q19c">
+                        <label for="q19c">C. To repair</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q19" value="D" id="q19d">
+                        <label for="q19d">D. To measure</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">20. <span class="question-word">course</span></div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q20" value="A" id="q20a">
+                        <label for="q20a">A. A path or direction; a class</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q20" value="B" id="q20b">
+                        <label for="q20b">B. A type of food</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q20" value="C" id="q20c">
+                        <label for="q20c">C. A rough texture</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q20" value="D" id="q20d">
+                        <label for="q20d">D. A celebration</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">21. <span class="question-word">conquer</span></div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q21" value="A" id="q21a">
+                        <label for="q21a">A. To defeat or overcome</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q21" value="B" id="q21b">
+                        <label for="q21b">B. To surrender or give up</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q21" value="C" id="q21c">
+                        <label for="q21c">C. To hide</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q21" value="D" id="q21d">
+                        <label for="q21d">D. To celebrate</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">22. <span class="question-word">foolhardy</span></div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q22" value="A" id="q22a">
+                        <label for="q22a">A. Wise and careful</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q22" value="B" id="q22b">
+                        <label for="q22b">B. Foolishly bold or reckless</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q22" value="C" id="q22c">
+                        <label for="q22c">C. Very intelligent</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q22" value="D" id="q22d">
+                        <label for="q22d">D. Shy and timid</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">23. <span class="question-word">lure</span></div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q23" value="A" id="q23a">
+                        <label for="q23a">A. To attract or tempt</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q23" value="B" id="q23b">
+                        <label for="q23b">B. To push away</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q23" value="C" id="q23c">
+                        <label for="q23c">C. To hide</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q23" value="D" id="q23d">
+                        <label for="q23d">D. To destroy</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">24. <span class="question-word">summit</span></div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q24" value="A" id="q24a">
+                        <label for="q24a">A. The bottom of a valley</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q24" value="B" id="q24b">
+                        <label for="q24b">B. The highest point or top</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q24" value="C" id="q24c">
+                        <label for="q24c">C. A type of meeting</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q24" value="D" id="q24d">
+                        <label for="q24d">D. A season</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">25. <span class="question-word">thwart</span></div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q25" value="A" id="q25a">
+                        <label for="q25a">A. To help or assist</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q25" value="B" id="q25b">
+                        <label for="q25b">B. To prevent from succeeding; to block</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q25" value="C" id="q25c">
+                        <label for="q25c">C. To encourage</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q25" value="D" id="q25d">
+                        <label for="q25d">D. To celebrate</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="section-header">
+                <h2>Section 2: Sentence Usage</h2>
+                <p>Choose the sentence that correctly uses the vocabulary word</p>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">26. Which sentence correctly uses <span class="question-word">budge</span>?</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q26" value="A" id="q26a">
+                        <label for="q26a">A. The heavy rock wouldn't budge no matter how hard we pushed.</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q26" value="B" id="q26b">
+                        <label for="q26b">B. I budge my homework every night before dinner.</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q26" value="C" id="q26c">
+                        <label for="q26c">C. The budge was very colorful and bright.</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q26" value="D" id="q26d">
+                        <label for="q26d">D. She budge the cake for her birthday party.</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">27. Which sentence correctly uses <span class="question-word">jostle</span>?</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q27" value="A" id="q27a">
+                        <label for="q27a">A. Kids began to jostle each other trying to be first in line for pizza.</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q27" value="B" id="q27b">
+                        <label for="q27b">B. I jostle my favorite song on the radio.</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q27" value="C" id="q27c">
+                        <label for="q27c">C. The jostle was very peaceful and quiet.</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q27" value="D" id="q27d">
+                        <label for="q27d">D. She jostles her hair every morning.</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">28. Which sentence correctly uses <span class="question-word">obstacle</span>?</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q28" value="A" id="q28a">
+                        <label for="q28a">A. My little brother is an obstacle when I'm trying to beat the final boss in my video game.</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q28" value="B" id="q28b">
+                        <label for="q28b">B. I obstacle my lunch at noon every day.</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q28" value="C" id="q28c">
+                        <label for="q28c">C. The obstacle was delicious and sweet.</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q28" value="D" id="q28d">
+                        <label for="q28d">D. She obstacle the flowers in the garden.</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">29. Which sentence correctly uses <span class="question-word">cultivate</span>?</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q29" value="A" id="q29a">
+                        <label for="q29a">A. The farmers cultivate the land to grow vegetables.</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q29" value="B" id="q29b">
+                        <label for="q29b">B. I cultivate my shoes before going outside.</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q29" value="C" id="q29c">
+                        <label for="q29c">C. The cultivate was very loud and noisy.</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q29" value="D" id="q29d">
+                        <label for="q29d">D. She cultivate the movie last night.</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">30. Which sentence correctly uses <span class="question-word">persevere</span>?</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q30" value="A" id="q30a">
+                        <label for="q30a">A. Despite the difficult math problems, I decided to persevere until I found the answers.</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q30" value="B" id="q30b">
+                        <label for="q30b">B. I persevere my breakfast every morning.</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q30" value="C" id="q30c">
+                        <label for="q30c">C. The persevere was colorful and beautiful.</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q30" value="D" id="q30d">
+                        <label for="q30d">D. She persevere the book on the shelf.</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">31. Which sentence correctly uses <span class="question-word">deteriorate</span>?</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q31" value="A" id="q31a">
+                        <label for="q31a">A. The old building began to deteriorate after years of neglect.</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q31" value="B" id="q31b">
+                        <label for="q31b">B. I deteriorate my homework every evening.</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q31" value="C" id="q31c">
+                        <label for="q31c">C. The deteriorate was very exciting and fun.</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q31" value="D" id="q31d">
+                        <label for="q31d">D. She deteriorate the flowers in the vase.</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">32. Which sentence correctly uses <span class="question-word">jubilation</span>?</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q32" value="A" id="q32a">
+                        <label for="q32a">A. There was jubilation when the teacher announced no homework for the weekend!</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q32" value="B" id="q32b">
+                        <label for="q32b">B. I jubilation my lunch at school.</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q32" value="C" id="q32c">
+                        <label for="q32c">C. The jubilation was very small and quiet.</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q32" value="D" id="q32d">
+                        <label for="q32d">D. She jubilation the door before leaving.</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">33. Which sentence correctly uses <span class="question-word">conquer</span>?</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q33" value="A" id="q33a">
+                        <label for="q33a">A. The brave knight set out to conquer the dragon and save the kingdom.</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q33" value="B" id="q33b">
+                        <label for="q33b">B. I conquer my breakfast every morning.</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q33" value="C" id="q33c">
+                        <label for="q33c">C. The conquer was very soft and comfortable.</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q33" value="D" id="q33d">
+                        <label for="q33d">D. She conquer the flowers in the garden.</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">34. Which sentence correctly uses <span class="question-word">foolhardy</span>?</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q34" value="A" id="q34a">
+                        <label for="q34a">A. It was foolhardy to eat 6-7 slices of pizza before the big game - now my stomach hurts!</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q34" value="B" id="q34b">
+                        <label for="q34b">B. I foolhardy my homework every day.</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q34" value="C" id="q34c">
+                        <label for="q34c">C. The foolhardy was very delicious.</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q34" value="D" id="q34d">
+                        <label for="q34d">D. She foolhardy the book on the table.</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">35. Which sentence correctly uses <span class="question-word">summit</span>?</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q35" value="A" id="q35a">
+                        <label for="q35a">A. After hours of hiking, we finally reached the summit of the mountain.</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q35" value="B" id="q35b">
+                        <label for="q35b">B. I summit my lunch at noon.</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q35" value="C" id="q35c">
+                        <label for="q35c">C. The summit was very colorful and bright.</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q35" value="D" id="q35d">
+                        <label for="q35d">D. She summit the flowers every day.</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">36. Which sentence correctly uses <span class="question-word">cluster</span>?</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q36" value="A" id="q36a">
+                        <label for="q36a">A. A cluster of grapes hung from the vine.</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q36" value="B" id="q36b">
+                        <label for="q36b">B. I cluster my homework every night.</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q36" value="C" id="q36c">
+                        <label for="q36c">C. The cluster was very loud and scary.</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q36" value="D" id="q36d">
+                        <label for="q36d">D. She cluster the door before leaving.</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">37. Which sentence correctly uses <span class="question-word">brittle</span>?</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q37" value="A" id="q37a">
+                        <label for="q37a">A. My grandma's cookies are so brittle they snap in half with one bite!</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q37" value="B" id="q37b">
+                        <label for="q37b">B. I brittle my breakfast every morning.</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q37" value="C" id="q37c">
+                        <label for="q37c">C. The brittle was very soft and comfortable.</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q37" value="D" id="q37d">
+                        <label for="q37d">D. She brittle the flowers in the garden.</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">38. Which sentence correctly uses <span class="question-word">gale</span>?</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q38" value="A" id="q38a">
+                        <label for="q38a">A. The gale was so strong it blew my homework right out of my hands!</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q38" value="B" id="q38b">
+                        <label for="q38b">B. I gale my homework every evening.</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q38" value="C" id="q38c">
+                        <label for="q38c">C. The gale was very delicious and sweet.</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q38" value="D" id="q38d">
+                        <label for="q38d">D. She gale the book on the shelf.</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">39. Which sentence correctly uses <span class="question-word">lure</span>?</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q39" value="A" id="q39a">
+                        <label for="q39a">A. The smell of fresh cookies can lure anyone into the kitchen!</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q39" value="B" id="q39b">
+                        <label for="q39b">B. I lure my lunch at noon every day.</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q39" value="C" id="q39c">
+                        <label for="q39c">C. The lure was very peaceful and quiet.</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q39" value="D" id="q39d">
+                        <label for="q39d">D. She lure the flowers in the vase.</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">40. Which sentence correctly uses <span class="question-word">thwart</span>?</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q40" value="A" id="q40a">
+                        <label for="q40a">A. The hero managed to thwart the villain's evil plan.</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q40" value="B" id="q40b">
+                        <label for="q40b">B. I thwart my homework every night.</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q40" value="C" id="q40c">
+                        <label for="q40c">C. The thwart was very colorful and bright.</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q40" value="D" id="q40d">
+                        <label for="q40d">D. She thwart the cake for the party.</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="section-header">
+                <h2>Section 3: Antonyms and Synonyms</h2>
+                <p>Choose the correct antonym or synonym for each word</p>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">41. Which word is a <strong>SYNONYM</strong> for <span class="question-word">brittle</span>?</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q41" value="A" id="q41a">
+                        <label for="q41a">A. Fragile</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q41" value="B" id="q41b">
+                        <label for="q41b">B. Strong</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q41" value="C" id="q41c">
+                        <label for="q41c">C. Flexible</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q41" value="D" id="q41d">
+                        <label for="q41d">D. Durable</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">42. Which word is an <strong>ANTONYM</strong> for <span class="question-word">evident</span>?</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q42" value="A" id="q42a">
+                        <label for="q42a">A. Hidden</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q42" value="B" id="q42b">
+                        <label for="q42b">B. Obvious</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q42" value="C" id="q42c">
+                        <label for="q42c">C. Clear</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q42" value="D" id="q42d">
+                        <label for="q42d">D. Apparent</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">43. Which word is a <strong>SYNONYM</strong> for <span class="question-word">obscure</span>?</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q43" value="A" id="q43a">
+                        <label for="q43a">A. Unclear</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q43" value="B" id="q43b">
+                        <label for="q43b">B. Obvious</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q43" value="C" id="q43c">
+                        <label for="q43c">C. Bright</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q43" value="D" id="q43d">
+                        <label for="q43d">D. Clear</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">44. Which word is an <strong>ANTONYM</strong> for <span class="question-word">deteriorate</span>?</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q44" value="A" id="q44a">
+                        <label for="q44a">A. Improve</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q44" value="B" id="q44b">
+                        <label for="q44b">B. Worsen</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q44" value="C" id="q44c">
+                        <label for="q44c">C. Decline</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q44" value="D" id="q44d">
+                        <label for="q44d">D. Decay</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">45. Which word is a <strong>SYNONYM</strong> for <span class="question-word">conquer</span>?</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q45" value="A" id="q45a">
+                        <label for="q45a">A. Defeat</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q45" value="B" id="q45b">
+                        <label for="q45b">B. Surrender</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q45" value="C" id="q45c">
+                        <label for="q45c">C. Lose</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q45" value="D" id="q45d">
+                        <label for="q45d">D. Retreat</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">46. Which word is an <strong>ANTONYM</strong> for <span class="question-word">thwart</span>?</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q46" value="A" id="q46a">
+                        <label for="q46a">A. Assist</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q46" value="B" id="q46b">
+                        <label for="q46b">B. Block</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q46" value="C" id="q46c">
+                        <label for="q46c">C. Prevent</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q46" value="D" id="q46d">
+                        <label for="q46d">D. Hinder</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">47. Which word is a <strong>SYNONYM</strong> for <span class="question-word">lure</span>?</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q47" value="A" id="q47a">
+                        <label for="q47a">A. Attract</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q47" value="B" id="q47b">
+                        <label for="q47b">B. Repel</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q47" value="C" id="q47c">
+                        <label for="q47c">C. Discourage</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q47" value="D" id="q47d">
+                        <label for="q47d">D. Deter</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">48. Which word is an <strong>ANTONYM</strong> for <span class="question-word">foolhardy</span>?</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q48" value="A" id="q48a">
+                        <label for="q48a">A. Cautious</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q48" value="B" id="q48b">
+                        <label for="q48b">B. Reckless</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q48" value="C" id="q48c">
+                        <label for="q48c">C. Careless</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q48" value="D" id="q48d">
+                        <label for="q48d">D. Bold</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">49. Which word is a <strong>SYNONYM</strong> for <span class="question-word">sever</span>?</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q49" value="A" id="q49a">
+                        <label for="q49a">A. Cut</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q49" value="B" id="q49b">
+                        <label for="q49b">B. Join</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q49" value="C" id="q49c">
+                        <label for="q49c">C. Connect</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q49" value="D" id="q49d">
+                        <label for="q49d">D. Unite</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">50. Which word is an <strong>ANTONYM</strong> for <span class="question-word">consume</span>?</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q50" value="A" id="q50a">
+                        <label for="q50a">A. Conserve</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q50" value="B" id="q50b">
+                        <label for="q50b">B. Use</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q50" value="C" id="q50c">
+                        <label for="q50c">C. Eat</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q50" value="D" id="q50d">
+                        <label for="q50d">D. Devour</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">51. Which word is a <strong>SYNONYM</strong> for <span class="question-word">gale</span>?</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q51" value="A" id="q51a">
+                        <label for="q51a">A. Windstorm</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q51" value="B" id="q51b">
+                        <label for="q51b">B. Breeze</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q51" value="C" id="q51c">
+                        <label for="q51c">C. Calm</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q51" value="D" id="q51d">
+                        <label for="q51d">D. Stillness</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">52. Which word is an <strong>ANTONYM</strong> for <span class="question-word">retire</span>?</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q52" value="A" id="q52a">
+                        <label for="q52a">A. Begin</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q52" value="B" id="q52b">
+                        <label for="q52b">B. Withdraw</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q52" value="C" id="q52c">
+                        <label for="q52c">C. Leave</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q52" value="D" id="q52d">
+                        <label for="q52d">D. Quit</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">53. Which word is a <strong>SYNONYM</strong> for <span class="question-word">cluster</span>?</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q53" value="A" id="q53a">
+                        <label for="q53a">A. Group</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q53" value="B" id="q53b">
+                        <label for="q53b">B. Scatter</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q53" value="C" id="q53c">
+                        <label for="q53c">C. Separate</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q53" value="D" id="q53d">
+                        <label for="q53d">D. Disperse</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">54. Which word is a <strong>SYNONYM</strong> for <span class="question-word">jubilation</span>?</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q54" value="A" id="q54a">
+                        <label for="q54a">A. Celebration</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q54" value="B" id="q54b">
+                        <label for="q54b">B. Sadness</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q54" value="C" id="q54c">
+                        <label for="q54c">C. Sorrow</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q54" value="D" id="q54d">
+                        <label for="q54d">D. Grief</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">55. Which word is an <strong>ANTONYM</strong> for <span class="question-word">export</span>?</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q55" value="A" id="q55a">
+                        <label for="q55a">A. Import</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q55" value="B" id="q55b">
+                        <label for="q55b">B. Send</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q55" value="C" id="q55c">
+                        <label for="q55c">C. Ship</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q55" value="D" id="q55d">
+                        <label for="q55d">D. Deliver</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">56. Which word is a <strong>SYNONYM</strong> for <span class="question-word">persevere</span>?</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q56" value="A" id="q56a">
+                        <label for="q56a">A. Persist</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q56" value="B" id="q56b">
+                        <label for="q56b">B. Quit</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q56" value="C" id="q56c">
+                        <label for="q56c">C. Surrender</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q56" value="D" id="q56d">
+                        <label for="q56d">D. Abandon</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">57. Which word is an <strong>ANTONYM</strong> for <span class="question-word">obstacle</span>?</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q57" value="A" id="q57a">
+                        <label for="q57a">A. Aid</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q57" value="B" id="q57b">
+                        <label for="q57b">B. Barrier</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q57" value="C" id="q57c">
+                        <label for="q57c">C. Hindrance</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q57" value="D" id="q57d">
+                        <label for="q57d">D. Blockage</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question">
+                <div class="question-text">58. Which word is a <strong>SYNONYM</strong> for <span class="question-word">concept</span>?</div>
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="q58" value="A" id="q58a">
+                        <label for="q58a">A. Idea</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q58" value="B" id="q58b">
+                        <label for="q58b">B. Object</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q58" value="C" id="q58c">
+                        <label for="q58c">C. Thing</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="q58" value="D" id="q58d">
+                        <label for="q58d">D. Item</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <button class="submit-btn" onclick="submitTest()">Submit Test</button>
+        
+        <div class="results" id="results"></div>
+        
+        <button class="retry-btn" id="retryBtn" onclick="retryTest()">Retry Test</button>
+    </div>
+    
+    <script>
+        var answers = {
+            q1: 'A', q2: 'B', q3: 'B', q4: 'B', q5: 'A',
+            q6: 'B', q7: 'B', q8: 'B', q9: 'B', q10: 'A',
+            q11: 'A', q12: 'B', q13: 'A', q14: 'B', q15: 'B',
+            q16: 'B', q17: 'A', q18: 'B', q19: 'B', q20: 'A',
+            q21: 'A', q22: 'B', q23: 'A', q24: 'B', q25: 'B',
+            q26: 'A', q27: 'A', q28: 'A', q29: 'A', q30: 'A',
+            q31: 'A', q32: 'A', q33: 'A', q34: 'A', q35: 'A',
+            q36: 'A', q37: 'A', q38: 'A', q39: 'A', q40: 'A',
+            q41: 'A', q42: 'A', q43: 'A', q44: 'A', q45: 'A',
+            q46: 'A', q47: 'A', q48: 'A', q49: 'A', q50: 'A',
+            q51: 'A', q52: 'A', q53: 'A', q54: 'A', q55: 'A',
+            q56: 'A', q57: 'A', q58: 'A'
+        };
+        
+        function submitTest() {
+            var score = 0;
+            var total = Object.keys(answers).length;
+            var unanswered = [];
+            
+            // FIRST: Check if all questions are answered
+            for (var q in answers) {
+                var selected = document.querySelector('input[name="' + q + '"]:checked');
+                if (!selected) {
+                    unanswered.push(q);
+                }
+            }
+            
+            if (unanswered.length > 0) {
+                alert('Please answer all questions before submitting!');
+                return;
+            }
+            
+            // THEN: Process answers and calculate score
+            for (var q in answers) {
+                var selected = document.querySelector('input[name="' + q + '"]:checked');
+                
+                var options = document.querySelectorAll('input[name="' + q + '"]');
+                for (var i = 0; i < options.length; i++) {
+                    var option = options[i];
+                    var parent = option.closest('.option');
+                    parent.classList.remove('correct', 'incorrect');
+                    
+                    if (option.value === answers[q]) {
+                        parent.classList.add('correct');
+                    } else if (option.checked) {
+                        parent.classList.add('incorrect');
+                    }
+                }
+                
+                if (selected.value === answers[q]) {
+                    score++;
+                }
+            }
+            
+            var percentage = Math.round((score / total) * 100);
+            var resultsDiv = document.getElementById('results');
+            var message = '';
+            var emoji = '';
+            var encouragement = '';
+            
+            if (percentage === 100) {
+                emoji = '🏆🎉🌟';
+                message = 'PERFECT SCORE! You are absolutely CRUSHING IT!';
+                encouragement = 'You\'re ready to ace that test on Tuesday! Your vocabulary skills are 10/10! 🔥';
+            } else if (percentage >= 95) {
+                emoji = '🌟✨🎊';
+                message = 'WOW! Almost perfect! You\'re a vocabulary champion!';
+                encouragement = 'Just a tiny bit more practice and you\'ll have a perfect score! You\'re doing amazing! 💪';
+            } else if (percentage >= 90) {
+                emoji = '🎉🌈🚀';
+                message = 'Outstanding work! You really know your stuff!';
+                encouragement = 'Your vocabulary skills are on fire! Keep it up and you\'ll nail that test! 🔥';
+            } else if (percentage >= 80) {
+                emoji = '😊👏🎯';
+                message = 'Great job! You\'re doing really well!';
+                encouragement = 'You know most of these words! A little more practice and you\'ll be unstoppable! 💫';
+            } else if (percentage >= 70) {
+                emoji = '👍📚💡';
+                message = 'Good effort! You\'re on the right track!';
+                encouragement = 'You\'ve got this! Review the tricky words and try again. You\'re getting better! 🌟';
+            } else if (percentage >= 60) {
+                emoji = '💪📖🎓';
+                message = 'Nice try! Keep practicing!';
+                encouragement = 'Don\'t give up! Every mistake is a chance to learn. You\'re making progress! 🚀';
+            } else {
+                emoji = '🌱📚💫';
+                message = 'Great effort for trying! Learning takes time!';
+                encouragement = 'You\'re just getting started! Study the words and try again. You\'ve got this! 💪';
+            }
+            
+            resultsDiv.innerHTML = '<div style="font-size: 3em; margin-bottom: 20px;">' + emoji + '</div>' +
+                                   '<h2>' + message + '</h2>' +
+                                   '<p style="font-size: 2em; margin: 20px 0;">Your Score: ' + score + ' out of ' + total + ' (' + percentage + '%)</p>' +
+                                   '<p style="font-size: 1.2em; line-height: 1.6;">' + encouragement + '</p>';
+            resultsDiv.classList.add('show');
+            
+            document.getElementById('retryBtn').style.display = 'block';
+            document.querySelector('.submit-btn').style.display = 'none';
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        function retryTest() {
+            var allOptions = document.querySelectorAll('.option');
+            for (var i = 0; i < allOptions.length; i++) {
+                allOptions[i].classList.remove('correct', 'incorrect');
+            }
+            
+            var allInputs = document.querySelectorAll('input[type="radio"]');
+            for (var i = 0; i < allInputs.length; i++) {
+                allInputs[i].checked = false;
+            }
+            
+            document.getElementById('results').classList.remove('show');
+            document.getElementById('retryBtn').style.display = 'none';
+            document.querySelector('.submit-btn').style.display = 'block';
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
+
